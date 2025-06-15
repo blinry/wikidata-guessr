@@ -4,20 +4,34 @@ html, body {
     background: black;
 }
 
+button, .btn {
+    background-color: rgb(238, 0, 0);
+    border-radius: 0;
+    border: none;
+    box-shadow: none;
+    color: white;
+}
+
 #content {
     width: 100%;
     height: 100%;
 }
 
 #miniMap {
-    width: 500px;
-    height: 300px;
+    width: 45vw;              /* 45% of screen width */
+    height: 50vh;             /* 50% of screen height */
     position: absolute;
-    top: 20px;
-    right: 20px;
+    top: 50%;
+    right: 5vw;               /* 5% from right edge */
+    transform: translateY(-50%);
     z-index: 1000;
     box-shadow: 0px 0px 20px rgba(255,255,255, 0.9);
+    max-width: 700px;         /* Don't exceed original size */
+    max-height: 500px;
+    min-width: 300px;         /* Still usable on mobile */
+    min-height: 200px;
 }
+
 
 #timer {
     font-size: 90px;
@@ -44,16 +58,24 @@ html, body {
     top: 340px;
     right: 20px;
     z-index: 1000;
+    background-color: rgb(238, 0, 0);
+    border-radius: 0;
+    border: none;
+    box-shadow: none;
 }
 
 #guessButton:hover {
-    background: #FF6666;
+    background: rgb(238, 0, 0);
 }
 
 #image {
-    max-width: 100%;
-    max-height: 100%;
-    z-index: 999;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    object-fit: cover;
+    z-index: 1;
 }
 
 #scoreBoard {
@@ -128,4 +150,19 @@ select {
 /* Change cursor when over entire map */
 .leaflet-container {
     cursor: default !important;
+}
+
+@media (max-width: 767px) {
+    #image {
+        height: 50vh;
+    }
+    #miniMap {
+        width: 100%;
+        height: 50vh;
+        bottom: 0;
+        right: 0;
+        left: 0;
+        top: auto;
+        transform: none;
+    }
 }
